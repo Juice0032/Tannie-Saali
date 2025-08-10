@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tannie Slaai – Harties • Homemade Goodness</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #e0f7f7;
+      color: #004040;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      background: linear-gradient(rgba(0, 128, 128, 0.85), rgba(0, 128, 128, 0.85));
+      color: #f9f9f9;
+      padding: 4rem 2rem;
+      box-shadow: inset 0 0 60px rgba(0,0,0,0.3);
+      flex-shrink: 0;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      font-family: 'Georgia', serif;
+      margin-bottom: 0.5rem;
+      letter-spacing: 1.5px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
+
+    header p {
+      font-size: 1.3rem;
+      max-width: 600px;
+      margin: 0 auto;
+      font-weight: 600;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+    }
+
+    nav {
+      background-color: #008080;
+      padding: 0.75rem;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+      flex-shrink: 0;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      list-style: none;
+    }
+
+    nav li {
+      margin: 0.4rem 1rem;
+    }
+
+    nav a {
+      color: #f9f9f9;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.5rem 1.1rem;
+      border-radius: 25px;
+      font-size: 1rem;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+
+    nav a:hover,
+    nav a:focus {
+      background-color: #33cccc;
+      color: #004040;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+    }
+
+    main {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      padding: 2rem 1rem 3rem; /* padding top/bottom */
+      max-width: 1100px;
+      margin: auto;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    section {
+      background-color: #f9f9f9;
+      border-radius: 15px;
+      box-shadow: 0 5px 12px rgba(0, 128, 128, 0.1);
+      padding: 2.5rem 1.5rem;
+      flex-shrink: 0;
+    }
+
+    section h2 {
+      color: #008080;
+      margin-bottom: 1.2rem;
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      font-size: 2rem;
+      text-transform: uppercase;
+    }
+
+    section p {
+      margin-bottom: 1.4rem;
+      font-size: 1.05rem;
+      color: #006666;
+    }
+
+    /* Menu cards */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .menu-card {
+      background: #e0f7f7;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 128, 128, 0.15);
+      overflow: hidden;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1rem 1rem 2rem 1rem;
+    }
+
+    .menu-card:hover,
+    .menu-card:focus-within {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0, 128, 128, 0.3);
+    }
+
+    /* Image placeholders */
+    .image-placeholder {
+      width: 100%;
+      height: 190px;
+      background-color: #33cccc;
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #004040;
+      font-weight: 700;
+      font-size: 1.3rem;
+      text-align: center;
+      margin-bottom: 1rem;
+      user-select: none;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.15);
+    }
+
+    .menu-card h3 {
+      color: #005050;
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-bottom: 0.6rem;
+      text-align: center;
+    }
+
+    .menu-card p {
+      font-size: 1rem;
+      color: #004040;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .gallery-placeholder {
+      width: 100%;
+      height: 220px;
+      background-color: #33cccc;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 128, 128, 0.15);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #004040;
+      font-weight: 700;
+      font-size: 1.2rem;
+      user-select: none;
+      text-align: center;
+      cursor: default;
+    }
+
+    /* Hours table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 1.1rem;
+      color: #004040;
+    }
+
+    th, td {
+      border: 2px solid #33cccc;
+      padding: 0.9rem;
+      text-align: center;
+    }
+
+    th {
+      background-color: #008080;
+      color: #f9f9f9;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Links */
+    a {
+      color: #008080;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    a:hover,
+    a:focus {
+      color: #33cccc;
+      text-decoration: underline;
+      outline: none;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #008080;
+      color: #f9f9f9;
+      text-align: center;
+      padding: 1.25rem 1rem;
+      margin-top: 3rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    /* Order form */
+    form {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #e0f7f7;
+      padding: 2rem 2.5rem;
+      border-radius: 15px;
+      box-shadow: 0 8px 22px rgba(0, 128, 128, 0.18);
+      color: #004040;
+      font-weight: 600;
+    }
+
+    form label {
+      display: block;
+      margin-bottom: 0.7rem;
+      font-size: 1.1rem;
+    }
+
+    form input[type="text"],
+    form input[type="email"],
+    form input[type="tel"],
+    form select,
+    form textarea {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      margin-bottom: 1.4rem;
+      border: 2px solid #008080;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+      font-weight: 400;
+      color: #004040;
+      transition: border-color 0.3s ease;
+      resize: vertical;
+    }
+
+    form input[type="text"]:focus,
+    form input[type="email"]:focus,
+    form input[type="tel"]:focus,
+    form select:focus,
+    form textarea:focus {
+      border-color: #33cccc;
+      outline: none;
+      box-shadow: 0 0 10px #33cccc;
+      background-color: #f0fafa;
+    }
+
+    form textarea {
+      min-height: 120px;
+    }
+
+    form button {
+      background-color: #008080;
+      color: #f9f9f9;
+      border: none;
+      padding: 0.9rem 2rem;
+      font-size: 1.2rem;
+      border-radius: 15px;
+      cursor: pointer;
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 128, 128, 0.4);
+      width: 100%;
+      max-width: 250px;
+      margin: 0 auto;
+      display: block;
+    }
+
+    form button:hover,
+    form button:focus {
+      background-color: #33cccc;
+      color: #004040;
+      outline: none;
+      box-shadow: 0 8px 22px rgba(51, 204, 204, 0.8);
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2.2rem;
+      }
+
+      nav ul {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      section {
+        padding: 1.8rem 1rem;
+        margin-top: 1.4rem;
+      }
+
+      .menu-card .image-placeholder {
+        height: 150px;
+      }
+
+      .gallery-placeholder {
+        height: 150px;
+      }
+
+      form {
+        padding: 1.5rem 1.5rem;
+      }
+
+      form button {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Tannie Slaai</h1>
+    <p>Wholesome meals, salads, platters, cakes & puddings—made with heart in Hartbeespoort.</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#menu">Our Offerings</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#hours">Opening Hours</a></li>
+      <li><a href="#order">Order Now</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="about">
+      <h2>About Us</h2>
+      <p>
+        At Tannie Slaai, every dish is made from scratch with love. From fresh salads and hearty meals to decadent cakes and puddings, our goal is to bring the comfort of home-cooked goodness to your table.
+      </p>
+    </section>
+
+    <section id="menu">
+      <h2>Our Offerings</h2>
+      <div class="menu-grid">
+        <div class="menu-card" tabindex="0">
+          <div class="image-placeholder">Fresh Salad</div>
+          <h3>Fresh Salads</h3>
+          <p>Colorful, crisp, and packed with flavour—perfect for any meal.</p>
+        </div>
+        <div class="menu-card" tabindex="0">
+          <div class="image-placeholder">Party Platter</div>
+          <h3>Party Platters</h3>
+          <p>Beautifully arranged platters for gatherings big and small.</p>
+        </div>
+        <div class="menu-card" tabindex="0">
+          <div class="image-placeholder">Specialty Cakes</div>
+          <h3>Specialty Cakes</h3>
+          <p>From rich chocolate to fruity delights, every slice is a treat.</p>
+        </div>
+        <div class="menu-card" tabindex="0">
+          <div class="image-placeholder">Daily Specials</div>
+          <h3>Daily Specials</h3>
+          <p>Warm, filling meals just like mom used to make—changes daily.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <h2>Food Gallery</h2>
+      <div class="gallery">
+        <div class="gallery-placeholder" tabindex="0">Butter Chicken</div>
+        <div class="gallery-placeholder" tabindex="0">Pudding</div>
+        <div class="gallery-placeholder" tabindex="0">Tootzi Mini Cake</div>
+        <div class="gallery-placeholder" tabindex="0">Veg Platter</div>
+        <div class="gallery-placeholder" tabindex="0">Salad Bowl</div>
+        <div class="gallery-placeholder" tabindex="0">Daily Meal Special</div>
+      </div>
+    </section>
+
+    <section id="hours">
+      <h2>Opening Hours</h2>
+      <table>
+        <tr><th>Day</th><th>Hours</th></tr>
+        <tr><td>Mon–Fri</td><td>07:30 – 17:30</td></tr>
+        <tr><td>Saturday</td><td>07:30 – 14:00</td></tr>
+        <tr><td>Sunday</td><td>08:00 – 13:00</td></tr>
+      </table>
+    </section>
+
+    <section id="order">
+      <h2>Place Your Order</h2>
+      <form action="https://formspree.io/f/mgebwdbw" method="POST">
+        <label for="name">Full Name *</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          required
+          placeholder="Your full name"
+        />
+
+        <label for="phone">Phone Number *</label>
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          required
+          placeholder="e.g. 066 094 6654"
+        />
+
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Your email (optional)"
+        />
+
+        <label for="item">Select Item *</label>
+        <select id="item" name="item" required>
+          <option value="" disabled selected>Select an item</option>
+          <option value="Fresh Salads">Fresh Salads</option>
+          <option value="Party Platters">Party Platters</option>
+          <option value="Specialty Cakes">Specialty Cakes</option>
+          <option value="Daily Specials">Daily Specials</option>
+        </select>
+
+        <label for="quantity">Quantity *</label>
+        <input
+          type="number"
+          id="quantity"
+          name="quantity"
+          min="1"
+          max="20"
+          value="1"
+          required
+        />
+
+        <label for="notes">Additional Notes</label>
+        <textarea
+          id="notes"
+          name="notes"
+          placeholder="Any special requests?"
+        ></textarea>
+
+        <button type="submit">Submit Order</button>
+      </form>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <p>📞 Phone: <a href="tel:+27660946654">066 094 6654</a></p>
+      <p>📧 Email: <a href="mailto:info@tannieslaai.co.za">info@tannieslaai.co.za</a></p>
+      <p>📍 Location: Hartbeespoort, South Africa</p>
+      <p>🌐 Find us on <a href="https://www.facebook.com/TannieSlaai" target="_blank" rel="noopener noreferrer">Facebook</a></p>
+
+      <div style="margin-top:1.5rem; max-width: 600px; margin-left:auto; margin-right:auto; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,128,128,0.15);">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3571.453572262581!2d27.756108115002854!3d-25.758083983646494!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e9560abf9c83941%3A0x4bb98e331c49de4f!2sHartbeespoort%2C%20South%20Africa!5e0!3m2!1sen!2sza!4v1691683017986!5m2!1sen!2sza"
+          width="600"
+          height="300"
+          style="border:0; width: 100%;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Google Maps Location of Tannie Slaai"
+        ></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 Tannie Slaai. All Rights Reserved.
+  </footer>
+</body>
+
+</html>
